@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Zombie Hunter — yasso edition</title>
+<title>Zombie Hunter — Save Your Sister</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#10131c;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -113,11 +113,11 @@ button{touch-action:manipulation;pointer-events:auto;cursor:pointer;-webkit-user
   <div class="pill">🌊 <span id="wave">1</span></div>
   <div class="pill">⭐ <span id="score">0</span></div>
   <button type="button" class="iconbtn" id="mutebtn" aria-label="Audio">🔊</button>
-  <button type="button" class="iconbtn" id="pausebtn" aria-label="Pausa">⏸️</button>
+  <button type="button" class="iconbtn" id="pausebtn" aria-label="Pause">⏸️</button>
 </div>
 
 <div id="weapon">
-  <div id="wname">Pistola</div>
+  <div id="wname">Pistol</div>
   <div id="ammo">12</div>
   <div id="reload"></div>
 </div>
@@ -125,113 +125,113 @@ button{touch-action:manipulation;pointer-events:auto;cursor:pointer;-webkit-user
 <div class="overlay" id="menu">
   <div class="card">
     <h1>🧟 ZOMBIE HUNTER</h1>
-    <div class="sub">Gli zombie arrivano a ondate: falli fuori, guadagna soldi e potenzia le armi fino al lanciarazzi.<br><br>
-    🕹️ <b>Joystick a sinistra</b>: ti muovi<br>
-    🎯 <b>Joystick a destra</b>: inclinalo per mirare e sparare — la <b>linea rossa</b> mostra dove miri<br>
-    🛒 Tra un'ondata e l'altra: <b>negozio</b> con armi nuove e potenziamenti<br>💾 <b>Progressi permanenti</b>: se muori tieni armi, potenziamenti e soldi — mai da zero!<br>
-    👹 Ogni 5 ondate arriva un <b>boss</b> con <b>pagina manga</b> a tutto schermo<br>📖 <b>Prologo a fumetti</b>: scopri come è iniziata l'invasione<br>🗺️ Ogni 2 ondate cambia la <b>zona</b>: cimitero, città, foresta, ospedale…<br>🐶 Nel negozio prendi il <b>compagno cane</b>: dal Chihuahua al Pitbull, ti segue e morde gli zombie<br>📖 <b>Storia a capitoli</b>: attraversa le 7 zone, affronta il boss finale e salva tua sorella!</div>
+    <div class="sub">Zombies come in waves: take them down, earn cash and upgrade your weapons all the way to the rocket launcher.<br><br>
+    🕹️ <b>Left joystick</b>: move<br>
+    🎯 <b>Right joystick</b>: tilt to aim and fire — the <b>red line</b> shows where you are aiming<br>
+    🛒 Between waves: <b>shop</b> with new weapons and upgrades<br>💾 <b>Permanent progress</b>: if you die, you keep your weapons, upgrades and cash — never start from zero!<br>
+    👹 Every 5 waves a <b>boss</b> arrives with a full-screen <b>manga page</b><br>📖 <b>Comic prologue</b>: discover how the invasion began<br>🗺️ Every 2 waves the <b>zone</b> changes: cemetery, city, forest, hospital…<br>🐶 In the shop, get a <b>dog companion</b>: from Chihuahua to Pitbull, it follows you and bites zombies<br>📖 <b>Story chapters</b>: cross all 7 zones, face the final boss and save your sister!</div>
     <div class="sub" id="record" style="margin-top:10px"></div>
     <div class="sub" id="progressinfo" style="margin-top:6px"></div>
-    <button type="button" class="big" id="startbtn">▶️ GIOCA — Ondata 1</button>
-    <button type="button" class="big green hidden" id="continuebtn">⏩ Continua</button>
-    <button type="button" class="ghost" id="menushopbtn">🛒 Negozio — armi e potenziamenti salvati</button>
-    <button type="button" class="ghost" id="custombtn">🎨 Crea il tuo personaggio</button>
-    <button type="button" class="ghost" id="storybtn">📖 Storia — prologo e capitoli</button>
-    <button type="button" class="ghost" id="resetbtn" style="opacity:.65;font-size:13px">🗑️ Azzera progressi</button>
+    <button type="button" class="big" id="startbtn">▶️ PLAY — Wave 1</button>
+    <button type="button" class="big green hidden" id="continuebtn">⏩ Continue</button>
+    <button type="button" class="ghost" id="menushopbtn">🛒 Shop — saved weapons & upgrades</button>
+    <button type="button" class="ghost" id="custombtn">🎨 Create your character</button>
+    <button type="button" class="ghost" id="storybtn">📖 Story — prologue & chapters</button>
+    <button type="button" class="ghost" id="resetbtn" style="opacity:.65;font-size:13px">🗑️ Reset progress</button>
   </div>
 </div>
 
 <div class="overlay hidden" id="shop">
   <div class="card">
-    <h2 id="shoptitle">🛒 Negozio</h2>
+    <h2 id="shoptitle">🛒 Shop</h2>
     <div class="money">💰 <span id="shopmoney">0</span></div>
     <div id="shoplist"></div>
-    <button type="button" class="big green" id="nextwavebtn">🌊 Prossima ondata</button>
+    <button type="button" class="big green" id="nextwavebtn">🌊 Next wave</button>
   </div>
 </div>
 
 <div class="overlay hidden" id="pause">
   <div class="card">
-    <h2>⏸️ Pausa</h2>
-    <div class="sub">Respira, ricarica, poi torna a farli fuori.</div>
-    <button type="button" class="big green" id="resumebtn">▶️ Riprendi</button>
-    <button type="button" class="ghost" id="shopbtn2">🛒 Negozio potenziamenti</button>
-    <button type="button" class="ghost" id="custombtn2">🎨 Personaggio</button>
-    <button type="button" class="ghost" id="restartbtn2">🔄 Ricomincia da ondata 1 (tieni tutto)</button>
+    <h2>⏸️ Paused</h2>
+    <div class="sub">Breathe, reload, then get back out there.</div>
+    <button type="button" class="big green" id="resumebtn">▶️ Resume</button>
+    <button type="button" class="ghost" id="shopbtn2">🛒 Upgrade shop</button>
+    <button type="button" class="ghost" id="custombtn2">🎨 Character</button>
+    <button type="button" class="ghost" id="restartbtn2">🔄 Restart from wave 1 (keep everything)</button>
   </div>
 </div>
 
 <div class="overlay hidden" id="custom">
   <div class="card">
-    <h2>🎨 Crea il tuo personaggio</h2>
+    <h2>🎨 Create your character</h2>
     <canvas id="preview" width="190" height="210"></canvas>
     <div id="customopts"></div>
-    <button type="button" class="big green" id="customdone">✔ Fatto, salvalo</button>
+    <button type="button" class="big green" id="customdone">✔ Done, save it</button>
   </div>
 </div>
 
-<div id="bosscomic" class="hidden" role="dialog" aria-label="Boss in arrivo">
+<div id="bosscomic" class="hidden" role="dialog" aria-label="Boss incoming">
   <div class="page">
     <div class="tone"></div>
     <div class="speed"></div>
     <div class="frame2"></div>
     <div class="frame"></div>
-    <div class="warn">⚠ BOSS IN ARRIVO ⚠</div>
-    <div class="chapter">CAPITOLO<br>DEL BOSS</div>
+    <div class="warn">⚠ BOSS INCOMING ⚠</div>
+    <div class="chapter">BOSS<br>CHAPTER</div>
     <canvas id="bossportrait" width="680" height="820"></canvas>
     <div class="onom" id="bossonom">GRAAAH!</div>
-    <div class="skip">TOCCA PER SALTARE ▶</div>
+    <div class="skip">TAP TO SKIP ▶</div>
     <div class="namebar">
-      <div class="bname" id="bossname">IL BECCHINO</div>
-      <div class="sub2" id="bossline">Preparati, yasso… sta venendo per te!</div>
+      <div class="bname" id="bossname">THE GRAVEDIGGER</div>
+      <div class="sub2" id="bossline">Get ready… it is coming for you!</div>
     </div>
     <div class="vstrip"><span>ゾンビ<b>・</b>ボス</span></div>
   </div>
 </div>
 
 
-<div id="story" class="hidden" role="dialog" aria-label="Prologo della storia">
+<div id="story" class="hidden" role="dialog" aria-label="Story prologue">
   <div class="page" id="storypage">
     <canvas id="storycanvas" width="680" height="940"></canvas>
     <div class="tone"></div>
     <div class="frame"></div>
-    <div class="kicker">📖 PROLOGO</div>
-    <button type="button" id="storyskip">SALTA ⏭️</button>
+    <div class="kicker">📖 PROLOGUE</div>
+    <button type="button" id="storyskip">SKIP ⏭️</button>
     <div id="storydialog"></div>
     <div id="storyonom"></div>
     <div id="storycaption"></div>
-    <div class="foot"><div id="storyprogress">Vignetta 1/6</div><div id="storynext">TOCCA PER CONTINUARE ▶</div></div>
+    <div class="foot"><div id="storyprogress">Panel 1/6</div><div id="storynext">TAP TO CONTINUE ▶</div></div>
     <div class="vstrip"><span>ゾンビ<b>・</b>物語</span></div>
   </div>
 </div>
 
 <div class="overlay hidden" id="chapters">
   <div class="card">
-    <h2>📖 Storia — Capitoli</h2>
-    <div class="sub">Rivedi il prologo e i capitoli sbloccati. La storia avanza entrando in ogni nuova zona, fino al boss finale e al salvataggio di tua sorella.</div>
+    <h2>📖 Story — Chapters</h2>
+    <div class="sub">Replay the prologue and unlocked chapters. The story advances as you enter each new zone, all the way to the final boss and your sister's rescue.</div>
     <div id="chapterlist"></div>
-    <button type="button" class="big green" id="chaptersdone">✔ Torna al menu</button>
+    <button type="button" class="big green" id="chaptersdone">✔ Back to menu</button>
   </div>
 </div>
 
 <div class="overlay hidden" id="victory">
   <div class="card">
-    <h2>🏆 HAI SALVATO TUA SORELLA!</h2>
+    <h2>🏆 YOU SAVED YOUR SISTER!</h2>
     <div class="sub" id="victorystats"></div>
-    <button type="button" class="big green" id="freemodebtn">♾️ Modalità libera — continua a cacciare</button>
-    <button type="button" class="ghost" id="victoryshopbtn">🛒 Negozio</button>
-    <button type="button" class="ghost" id="victorymenubtn">🏠 Menu principale</button>
+    <button type="button" class="big green" id="freemodebtn">♾️ Free mode — keep hunting</button>
+    <button type="button" class="ghost" id="victoryshopbtn">🛒 Shop</button>
+    <button type="button" class="ghost" id="victorymenubtn">🏠 Main menu</button>
   </div>
 </div>
 
 <div class="overlay hidden" id="over">
   <div class="card">
-    <h2>💀 Sei stato travolto!</h2>
+    <h2>💀 You were overrun!</h2>
     <div class="sub" id="overstats"></div>
-    <button type="button" class="big green hidden" id="restartzonebtn">⏩ Riparti dalla zona sbloccata</button>
-    <button type="button" class="big" id="restartbtn">🔄 Riparti da ondata 1 (con tutto il tuo arsenale)</button>
-    <button type="button" class="ghost" id="overshopbtn">🛒 Negozio — spendi i soldi tenuti</button>
-    <button type="button" class="ghost" id="overmenubtn">🏠 Menu principale</button>
+    <button type="button" class="big green hidden" id="restartzonebtn">⏩ Restart from unlocked zone</button>
+    <button type="button" class="big" id="restartbtn">🔄 Restart from wave 1 (with your full arsenal)</button>
+    <button type="button" class="ghost" id="overshopbtn">🛒 Shop — spend the cash you kept</button>
+    <button type="button" class="ghost" id="overmenubtn">🏠 Main menu</button>
   </div>
 </div>
 
@@ -262,45 +262,45 @@ tap($('mutebtn'),()=>{muted=!muted;setMute();audio();});setMute();
 
 // ---------- armi ----------
 const WEAPONS=[
- {id:'pistola',icon:'🔫',name:'Pistola',cost:0,dmg:14,rate:3.2,mag:12,reload:0.9,spd:760,spread:.035,pellets:1,pierce:0,aoe:0,desc:'La tua prima arma. Affidabile.'},
- {id:'doppietta',icon:'💥',name:'Doppietta',cost:350,dmg:11,rate:1.1,mag:6,reload:1.5,spd:700,spread:.16,pellets:6,pierce:0,aoe:0,desc:'6 pallini a rosa: devastante da vicino.'},
- {id:'mitra',icon:'🔥',name:'Mitra',cost:900,dmg:9,rate:9,mag:32,reload:1.3,spd:800,spread:.07,pellets:1,pierce:0,aoe:0,desc:'Raffiche velocissime.'},
- {id:'assalto',icon:'🎯',name:"Fucile d'assalto",cost:1800,dmg:20,rate:6.5,mag:30,reload:1.4,spd:880,spread:.04,pellets:1,pierce:1,aoe:0,desc:'Potente e preciso, trapassa 1 zombie.'},
- {id:'cecchino',icon:'🔭',name:'Cecchino',cost:3000,dmg:130,rate:0.8,mag:5,reload:1.8,spd:1300,spread:0,pellets:1,pierce:99,aoe:0,desc:'Un colpo, una fila di zombie.'},
- {id:'minigun',icon:'🌪️',name:'Minigun',cost:5500,dmg:13,rate:16,mag:120,reload:2.6,spd:860,spread:.09,pellets:1,pierce:0,aoe:0,desc:'Pioggia di proiettili.'},
- {id:'lanciafiamme',icon:'🔥',name:'Lanciafiamme',cost:8000,dmg:7,rate:22,mag:90,reload:2.0,spd:430,spread:.22,pellets:1,pierce:99,aoe:0,flame:true,desc:'Brucia tutto a corto raggio.'},
- {id:'lanciarazzi',icon:'🚀',name:'Lanciarazzi',cost:12000,dmg:90,rate:0.9,mag:4,reload:2.2,spd:560,spread:.01,pellets:1,pierce:0,aoe:95,desc:'Esplosioni ad area. Boom.'},
+ {id:'pistola',icon:'🔫',name:'Pistol',cost:0,dmg:14,rate:3.2,mag:12,reload:0.9,spd:760,spread:.035,pellets:1,pierce:0,aoe:0,desc:'Your first weapon. Reliable.'},
+ {id:'doppietta',icon:'💥',name:'Shotgun',cost:350,dmg:11,rate:1.1,mag:6,reload:1.5,spd:700,spread:.16,pellets:6,pierce:0,aoe:0,desc:'6-pellet spread: devastating up close.'},
+ {id:'mitra',icon:'🔥',name:'SMG',cost:900,dmg:9,rate:9,mag:32,reload:1.3,spd:800,spread:.07,pellets:1,pierce:0,aoe:0,desc:'Lightning-fast bursts.'},
+ {id:'assalto',icon:'🎯',name:"Assault Rifle",cost:1800,dmg:20,rate:6.5,mag:30,reload:1.4,spd:880,spread:.04,pellets:1,pierce:1,aoe:0,desc:'Powerful and accurate, pierces 1 zombie.'},
+ {id:'cecchino',icon:'🔭',name:'Sniper Rifle',cost:3000,dmg:130,rate:0.8,mag:5,reload:1.8,spd:1300,spread:0,pellets:1,pierce:99,aoe:0,desc:'One shot, a whole row of zombies.'},
+ {id:'minigun',icon:'🌪️',name:'Minigun',cost:5500,dmg:13,rate:16,mag:120,reload:2.6,spd:860,spread:.09,pellets:1,pierce:0,aoe:0,desc:'A rain of bullets.'},
+ {id:'lanciafiamme',icon:'🔥',name:'Flamethrower',cost:8000,dmg:7,rate:22,mag:90,reload:2.0,spd:430,spread:.22,pellets:1,pierce:99,aoe:0,flame:true,desc:'Burns everything at close range.'},
+ {id:'lanciarazzi',icon:'🚀',name:'Rocket Launcher',cost:12000,dmg:90,rate:0.9,mag:4,reload:2.2,spd:560,spread:.01,pellets:1,pierce:0,aoe:95,desc:'Area explosions. Boom.'},
 ];
 const UPGRADES=[
- {id:'dmg',icon:'💪',name:'Danno +20%',base:250,desc:'Tutti i colpi fanno più male.'},
- {id:'rate',icon:'⚡',name:'Cadenza +15%',base:250,desc:'Spari più veloce.'},
- {id:'mag',icon:'🧰',name:'Caricatore +50%',base:200,desc:'Più colpi prima di ricaricare.'},
- {id:'reload',icon:'🔄',name:'Ricarica -20%',base:200,desc:'Ricarichi in un attimo.'},
- {id:'crit',icon:'🍀',name:'Critico +8%',base:300,desc:'Colpi critici x3 più frequenti.'},
- {id:'hp',icon:'❤️',name:'Vita max +25 e cura',base:250,desc:'Più vita e ti curi subito.'},
- {id:'armor',icon:'🛡️',name:'Armatura +15%',base:350,desc:'Subisci meno danni.'},
- {id:'turret',icon:'🗼',name:'Torretta automatica',base:1200,desc:'Una torretta spara da sola (potenziabile).'},
- {id:'barricade',icon:'🧱',name:'Barricata +40 vita',base:300,desc:'Gli zombie devono sfondarla prima di te.'},
+ {id:'dmg',icon:'💪',name:'Damage +20%',base:250,desc:'Every shot hits harder.'},
+ {id:'rate',icon:'⚡',name:'Fire Rate +15%',base:250,desc:'Shoot faster.'},
+ {id:'mag',icon:'🧰',name:'Magazine +50%',base:200,desc:'More shots before reloading.'},
+ {id:'reload',icon:'🔄',name:'Reload -20%',base:200,desc:'Reload in a flash.'},
+ {id:'crit',icon:'🍀',name:'Critical +8%',base:300,desc:'More frequent x3 critical hits.'},
+ {id:'hp',icon:'❤️',name:'Max HP +25 & Heal',base:250,desc:'More health, plus instant healing.'},
+ {id:'armor',icon:'🛡️',name:'Armor +15%',base:350,desc:'Take less damage.'},
+ {id:'turret',icon:'🗼',name:'Auto Turret',base:1200,desc:'A turret that fires on its own (upgradeable).'},
+ {id:'barricade',icon:'🧱',name:'Barricade +40 HP',base:300,desc:'Zombies must break through it before reaching you.'},
 ];
 
 // ---------- COMPAGNO CANE: dal Chihuahua al Pitbull ----------
 // Taglia visiva sempre piccola e compatta per ogni razza (size .48-.64):
 // le razze si distinguono da forma, colori, orecchie e muscolatura, mai da una scala gigante.
 const DOG_BREEDS=[
- {id:'chihuahua',icon:'🐕',name:'Chihuahua',cost:300,dmg:7,spd:255,cd:.55,size:0.48,sniff:.05,body:'#c98f4e',belly:'#f0d7ae',ear:'pointy',snout:.55,muscle:.5,desc:'Piccolo, coraggioso, morde le caviglie.'},
- {id:'jack',icon:'🐶',name:'Jack Russell',cost:750,dmg:11,spd:295,cd:.5,size:0.51,sniff:.08,body:'#f2ede2',belly:'#ffffff',patch:'#a9713a',ear:'floppy',snout:.8,muscle:.65,desc:'Energia infinita, velocissimo.'},
- {id:'beagle',icon:'🐕‍🦺',name:'Beagle',cost:1500,dmg:16,spd:275,cd:.55,size:0.54,sniff:.20,body:'#b5793c',belly:'#f7f2e4',patch:'#3a2d20',ear:'long',snout:.9,muscle:.75,desc:'Fiuto incredibile: trova soldi extra.'},
- {id:'border',icon:'🐾',name:'Border Collie',cost:2800,dmg:24,spd:330,cd:.5,size:0.56,sniff:.12,body:'#26262c',belly:'#f7f7f7',ear:'pointy',snout:1,muscle:.85,desc:'Intelligentissimo, raduna gli zombie.'},
- {id:'labrador',icon:'🦮',name:'Labrador',cost:4800,dmg:34,spd:305,cd:.6,size:0.58,sniff:.14,body:'#e3b959',belly:'#f5dfae',ear:'floppy',snout:1,muscle:1,desc:'Fedele e forte, non ti lascia mai.'},
- {id:'pastore',icon:'🐺',name:'Pastore Tedesco',cost:8000,dmg:48,spd:330,cd:.6,size:0.6,sniff:.16,body:'#8a5a2b',belly:'#d9b45b',patch:'#26221e',ear:'pointy',snout:1.1,muscle:1.15,desc:'Un vero cane da guardia.'},
- {id:'rottweiler',icon:'🦴',name:'Rottweiler',cost:13000,dmg:70,spd:305,cd:.7,size:0.62,sniff:.12,body:'#26221e',belly:'#a9713a',ear:'floppy',snout:.9,muscle:1.45,desc:'Muscoli e mascella d\'acciaio.'},
- {id:'pitbull',icon:'👑',name:'Pitbull',cost:21000,dmg:105,spd:335,cd:.65,size:0.64,sniff:.15,body:'#7d8590',belly:'#e8ecf2',ear:'crop',snout:.85,muscle:1.7,desc:'Il re dei cani da combattimento.'},
+ {id:'chihuahua',icon:'🐕',name:'Chihuahua',cost:300,dmg:7,spd:255,cd:.55,size:0.48,sniff:.05,body:'#c98f4e',belly:'#f0d7ae',ear:'pointy',snout:.55,muscle:.5,desc:'Small, brave, bites ankles.'},
+ {id:'jack',icon:'🐶',name:'Jack Russell',cost:750,dmg:11,spd:295,cd:.5,size:0.51,sniff:.08,body:'#f2ede2',belly:'#ffffff',patch:'#a9713a',ear:'floppy',snout:.8,muscle:.65,desc:'Endless energy, super fast.'},
+ {id:'beagle',icon:'🐕‍🦺',name:'Beagle',cost:1500,dmg:16,spd:275,cd:.55,size:0.54,sniff:.20,body:'#b5793c',belly:'#f7f2e4',patch:'#3a2d20',ear:'long',snout:.9,muscle:.75,desc:'Incredible nose: finds extra cash.'},
+ {id:'border',icon:'🐾',name:'Border Collie',cost:2800,dmg:24,spd:330,cd:.5,size:0.56,sniff:.12,body:'#26262c',belly:'#f7f7f7',ear:'pointy',snout:1,muscle:.85,desc:'Super smart, rounds up zombies.'},
+ {id:'labrador',icon:'🦮',name:'Labrador',cost:4800,dmg:34,spd:305,cd:.6,size:0.58,sniff:.14,body:'#e3b959',belly:'#f5dfae',ear:'floppy',snout:1,muscle:1,desc:'Loyal and strong, never leaves you.'},
+ {id:'pastore',icon:'🐺',name:'German Shepherd',cost:8000,dmg:48,spd:330,cd:.6,size:0.6,sniff:.16,body:'#8a5a2b',belly:'#d9b45b',patch:'#26221e',ear:'pointy',snout:1.1,muscle:1.15,desc:'A true guard dog.'},
+ {id:'rottweiler',icon:'🦴',name:'Rottweiler',cost:13000,dmg:70,spd:305,cd:.7,size:0.62,sniff:.12,body:'#26221e',belly:'#a9713a',ear:'floppy',snout:.9,muscle:1.45,desc:'Muscles and a jaw of steel.'},
+ {id:'pitbull',icon:'👑',name:'Pitbull',cost:21000,dmg:105,spd:335,cd:.65,size:0.64,sniff:.15,body:'#7d8590',belly:'#e8ecf2',ear:'crop',snout:.85,muscle:1.7,desc:'The king of fighting dogs.'},
 ];
 const DOG_UPGRADES=[
- {id:'collar',icon:'🔴',name:'Collare borchiato',base:250,desc:'+12% danno del cane a livello.'},
- {id:'teeth',icon:'🦷',name:'Denti affilati',base:400,desc:'+25% morso a livello.'},
- {id:'armor',icon:'🛡️',name:'Armatura cane',base:300,desc:'Più resistenza: si stanca molto meno.'},
- {id:'speed',icon:'💨',name:'Zampe veloci',base:250,desc:'+10% velocità e morde più spesso.'},
+ {id:'collar',icon:'🔴',name:'Studded Collar',base:250,desc:'+12% dog damage per level.'},
+ {id:'teeth',icon:'🦷',name:'Sharp Teeth',base:400,desc:'+25% bite per level.'},
+ {id:'armor',icon:'🛡️',name:'Dog Armor',base:300,desc:'More stamina: gets tired far less.'},
+ {id:'speed',icon:'💨',name:'Fast Paws',base:250,desc:'+10% speed and bites more often.'},
 ];
 const DOG_NAMES=['Rocky','Luna','Thor','Mia','Boss','Stella','Rex','Nala'];
 let dogTier=-1,dogEquipped=-1,dogName='Rocky',dogUpg={collar:0,teeth:0,armor:0,speed:0};
@@ -383,7 +383,7 @@ function updateDog(dt){
    beep(300,.07,'sawtooth',.04,-160);
    damageZombie(target,dogDmg(),Math.random()<.12,true);
    if(dog.stamina<=0){dog.stamina=0;dog.restT=3;
-    floaters.push({x:dog.x,y:dog.y-30,vy:-36,life:1.1,txt:'🐶 '+dogName+' è stanco…',col:'#ffd23f'});}
+    floaters.push({x:dog.x,y:dog.y-30,vy:-36,life:1.1,txt:'🐶 '+dogName+' is tired…',col:'#ffd23f'});}
   }
  }else{
   dog.stamina=Math.min(dogStaminaMax(),dog.stamina+9*dt);
@@ -540,36 +540,36 @@ loadProgress();
 
 // ---------- zone: lo sfondo cambia ogni 2 ondate ----------
 const ZONES=[
- {name:'Cimitero',icon:'🪦',top:'#16211a',mid:'#111812',bot:'#0a0f0c',grid:'rgba(190,220,190,.05)',fog:'rgba(190,215,195,.055)',moon:'#e6eed2',decor:'cimitero'},
- {name:'Città distrutta',icon:'🏚️',top:'#1b1d26',mid:'#14161f',bot:'#0b0d14',grid:'rgba(255,255,255,.05)',fog:'rgba(200,205,220,.045)',moon:'#e8ecf5',decor:'citta'},
- {name:'Foresta morta',icon:'🌲',top:'#101d14',mid:'#0d1710',bot:'#070d09',grid:'rgba(160,220,170,.04)',fog:'rgba(170,220,185,.07)',moon:'#dff0d8',decor:'foresta'},
- {name:'Ospedale abbandonato',icon:'🏥',top:'#17202a',mid:'#121a22',bot:'#0a1016',grid:'rgba(170,220,235,.07)',fog:'rgba(180,225,240,.05)',moon:'#e2f2f8',decor:'ospedale'},
- {name:'Deserto',icon:'🏜️',top:'#2a2118',mid:'#201913',bot:'#140f0b',grid:'rgba(255,220,170,.05)',fog:'rgba(240,215,180,.05)',moon:'#f5e8c8',decor:'deserto'},
- {name:'Porto',icon:'⚓',top:'#12202b',mid:'#0f1a24',bot:'#08111a',grid:'rgba(160,210,240,.05)',fog:'rgba(175,220,245,.06)',moon:'#e0f0fa',decor:'porto'},
- {name:'Neve',icon:'❄️',top:'#232c3a',mid:'#1a2230',bot:'#101722',grid:'rgba(220,238,255,.08)',fog:'rgba(225,240,255,.07)',moon:'#f2f8ff',decor:'neve'},
+ {name:'Cemetery',icon:'🪦',top:'#16211a',mid:'#111812',bot:'#0a0f0c',grid:'rgba(190,220,190,.05)',fog:'rgba(190,215,195,.055)',moon:'#e6eed2',decor:'cimitero'},
+ {name:'Ruined City',icon:'🏚️',top:'#1b1d26',mid:'#14161f',bot:'#0b0d14',grid:'rgba(255,255,255,.05)',fog:'rgba(200,205,220,.045)',moon:'#e8ecf5',decor:'citta'},
+ {name:'Dead Forest',icon:'🌲',top:'#101d14',mid:'#0d1710',bot:'#070d09',grid:'rgba(160,220,170,.04)',fog:'rgba(170,220,185,.07)',moon:'#dff0d8',decor:'foresta'},
+ {name:'Abandoned Hospital',icon:'🏥',top:'#17202a',mid:'#121a22',bot:'#0a1016',grid:'rgba(170,220,235,.07)',fog:'rgba(180,225,240,.05)',moon:'#e2f2f8',decor:'ospedale'},
+ {name:'Desert',icon:'🏜️',top:'#2a2118',mid:'#201913',bot:'#140f0b',grid:'rgba(255,220,170,.05)',fog:'rgba(240,215,180,.05)',moon:'#f5e8c8',decor:'deserto'},
+ {name:'Harbor',icon:'⚓',top:'#12202b',mid:'#0f1a24',bot:'#08111a',grid:'rgba(160,210,240,.05)',fog:'rgba(175,220,245,.06)',moon:'#e0f0fa',decor:'porto'},
+ {name:'Snow',icon:'❄️',top:'#232c3a',mid:'#1a2230',bot:'#101722',grid:'rgba(220,238,255,.08)',fog:'rgba(225,240,255,.07)',moon:'#f2f8ff',decor:'neve'},
 ];
 function zoneForWave(w){return ZONES[Math.floor((Math.max(1,w)-1)/2)%ZONES.length];}
 let curZone=ZONES[0];
 
 // ---------- aspetto del personaggio (salvato) ----------
 const LOOK_OPTS={
- skin:{label:'🧑 Carnagione',vals:['#ffe0bd','#f2c49b','#e0ac7e','#c68642','#8d5524','#5c3a21']},
- hair:{label:'💇 Capelli',vals:[['pelato','Pelato'],['corto','Corti'],['lungo','Lunghi'],['cresta','Cresta'],['riccio','Ricci']]},
- hairCol:{label:'🎨 Colore capelli',vals:['#191204','#4a2c14','#8a5a2b','#d9b45b','#b03a2e','#3a6fd8','#e8e8e8']},
- top:{label:'👕 Vestito sopra',vals:[['maglia','Maglia'],['giacca','Giacca'],['felpa','Felpa'],['canotta','Canotta']]},
- topCol:{label:'🎨 Colore vestito',vals:['#d81f2a','#1f6fd8','#1faa59','#ffd23f','#7d3c98','#22283d','#f2f2f2','#e8710a']},
- pantsCol:{label:'👖 Pantaloni',vals:['#2b3a67','#222222','#5c4632','#3d5a3a','#7a7f8c','#8c2b2b']},
- acc:{label:'🧢 Accessorio',vals:[['niente','Niente'],['cappello','Cappello'],['occhiali','Occhiali da sole'],['barba','Barba']]},
- tattoo:{label:'🖋️ Tatuaggi braccia/collo',vals:[['niente','Niente'],['tribale','Tribale'],['teschio','Teschio'],['fiamme','Fiamme'],['scritta','Scritta']]},
+ skin:{label:'🧑 Skin tone',vals:['#ffe0bd','#f2c49b','#e0ac7e','#c68642','#8d5524','#5c3a21']},
+ hair:{label:'💇 Hair',vals:[['pelato','Bald'],['corto','Short'],['lungo','Long'],['cresta','Mohawk'],['riccio','Curly']]},
+ hairCol:{label:'🎨 Hair color',vals:['#191204','#4a2c14','#8a5a2b','#d9b45b','#b03a2e','#3a6fd8','#e8e8e8']},
+ top:{label:'👕 Top',vals:[['maglia','T-shirt'],['giacca','Jacket'],['felpa','Hoodie'],['canotta','Tank top']]},
+ topCol:{label:'🎨 Top color',vals:['#d81f2a','#1f6fd8','#1faa59','#ffd23f','#7d3c98','#22283d','#f2f2f2','#e8710a']},
+ pantsCol:{label:'👖 Pants',vals:['#2b3a67','#222222','#5c4632','#3d5a3a','#7a7f8c','#8c2b2b']},
+ acc:{label:'🧢 Accessory',vals:[['niente','None'],['cappello','Cap'],['occhiali','Sunglasses'],['barba','Beard']]},
+ tattoo:{label:'🖋️ Arm/neck tattoos',vals:[['niente','None'],['tribale','Tribal'],['teschio','Skull'],['fiamme','Flames'],['scritta','Lettering']]},
 };
 let look={skin:'#f2c49b',hair:'corto',hairCol:'#191204',top:'maglia',topCol:'#d81f2a',pantsCol:'#2b3a67',acc:'cappello',tattoo:'niente'};
 try{const saved=JSON.parse(store.get('zh_look')||'null');if(saved)look=Object.assign(look,saved);}catch(e){}
 function saveLook(){store.set('zh_look',JSON.stringify(look));}
 
 // ---------- boss: PAGINA MANGA a tutto schermo, boss intero in primo piano ----------
-const BOSS_NAMES=['IL BECCHINO','BRUTO','NONNA MORTA','CAPITANO CARNE','IL DENTISTA','RE DEL CIMITERO','LA MUMMIA','ZIO PUTRIDO'];
+const BOSS_NAMES=['THE GRAVEDIGGER','BRUTE','DEAD GRANDMA','CAPTAIN FLESH','THE DENTIST','KING OF THE CEMETERY','THE MUMMY','ROTTEN UNCLE'];
 const BOSS_ONOM=['GRAAAH!','ROAAAR!','GRRRAH!','MWAAAH!'];
-const BOSS_LINES=["«Ti ho scavato la fossa, cacciatore!»","«Piccolo uomo… io ti spezzo!»","«Vieni dalla nonna, tesoro…»","«La tua carne è il mio banchetto!»","«Apri bene la bocca… e urla!»","«Inginocchiati davanti al tuo re!»","«Dormivo da tremila anni… ora ho fame!»","«Famiglia è famiglia, anche da morto!»"];
+const BOSS_LINES=["\"I dug your grave, hunter!\"","\"Little man… I will break you!\"","\"Come to grandma, sweetie…\"","\"Your flesh is my feast!\"","\"Open wide… and scream!\"","\"Kneel before your king!\"","\"I slept for three thousand years… now I am hungry!\"","\"Family is family, even in death!\""];
 let bossCount=0,bossComicT=0;
 function hideBossComic(){
  resetInput();
@@ -581,8 +581,8 @@ function showBossComic(name,final){
  resetInput(); // la pagina manga copre il canvas: il pointerup potrebbe non arrivare mai al joystick
  $('bossname').textContent=name;
  $('bossonom').textContent=final?'GRAAAAH!':BOSS_ONOM[(bossCount-1)%BOSS_ONOM.length];
- $('bossline').textContent=final?'«Mia sorella non si tocca. Finiamola qui, mostro!»':BOSS_LINES[(bossCount-1)%BOSS_LINES.length];
- document.querySelector('#bosscomic .warn').textContent=final?'⚠ BOSS FINALE ⚠':'⚠ BOSS IN ARRIVO ⚠';
+ $('bossline').textContent=final?'"You do not touch my sister. Let us end this, monster!"':BOSS_LINES[(bossCount-1)%BOSS_LINES.length];
+ document.querySelector('#bosscomic .warn').textContent=final?'⚠ FINAL BOSS ⚠':'⚠ BOSS INCOMING ⚠';
  drawBossManga(final?1:(bossCount-1)%8);
  const el=$('bosscomic');el.classList.remove('hidden','leaving');
  const page=el.querySelector('.page');page.style.animation='none';void page.offsetWidth;page.style.animation='';
@@ -738,7 +738,7 @@ function nextWave(){
  }
  if(wave===15&&!storyDone&&!finalIntroSeen){
   curZone=zoneForWave(wave);
-  openStory('game',wave,FINAL_INTRO,'📖 CAPITOLO FINALE',()=>{
+  openStory('game',wave,FINAL_INTRO,'📖 FINAL CHAPTER',()=>{
    finalIntroSeen=true;saveProgress();setupWave();});
   return;
  }
@@ -749,9 +749,9 @@ function setupWave(){
  state='play';hideAll();SFX.wave();
  const z=zoneForWave(wave),zoneChanged=z!==curZone;curZone=z;
  const chapter=Math.floor((wave-1)/2)+1;
- if(wave===15&&!storyDone)banner('👹 BOSS FINALE — IL PADRE DEL VIRUS');
- else if(zoneChanged&&wave>1)banner('📖 Capitolo '+chapter+' · '+z.icon+' '+z.name);
- else banner(wave%5===0?'👹 BOSS — Ondata '+wave:'🌊 Ondata '+wave+' · Cap. '+chapter+' '+z.icon+' '+z.name);
+ if(wave===15&&!storyDone)banner('👹 FINAL BOSS — THE FATHER OF THE VIRUS');
+ else if(zoneChanged&&wave>1)banner('📖 Chapter '+chapter+' · '+z.icon+' '+z.name);
+ else banner(wave%5===0?'👹 BOSS — Wave '+wave:'🌊 Wave '+wave+' · Ch. '+chapter+' '+z.icon+' '+z.name);
  if(barricade)barricade.hp=Math.min(barricade.max,barricade.hp+barricade.max*.35);
  updateHUD();
 }
@@ -773,7 +773,7 @@ function spawnZombie(type){
   wob:rnd(0,9),atkCd:0,flash:0,burn:0,dead:0});
  if(isBoss){bossSpawned=true;SFX.boss();shake=Math.max(shake,7);
   bossCount++;
-  if(type==='finalboss'){zombies[zombies.length-1].name='IL PADRE DEL VIRUS';showBossComic('IL PADRE DEL VIRUS',true);}
+  if(type==='finalboss'){zombies[zombies.length-1].name='THE FATHER OF THE VIRUS';showBossComic('THE FATHER OF THE VIRUS',true);}
   else{const bn=BOSS_NAMES[(bossCount-1)%BOSS_NAMES.length];
    zombies[zombies.length-1].name=bn;showBossComic(bn);}}
 }
@@ -860,13 +860,13 @@ function killZombie(z){
  z.dead=.55;kills++;money+=z.reward;score+=z.reward*10+(z.type==='boss'?2000:0);
  const br=dogBreed();
  if(br&&z.dogHitT!==undefined&&time-z.dogHitT<2.5){const bonus=Math.max(1,Math.round(z.reward*br.sniff));money+=bonus;
-  floaters.push({x:z.x,y:z.y-44,vy:-40,life:1,txt:'🐶 fiuto +'+bonus+'💰',col:'#a6e22e'});}
+  floaters.push({x:z.x,y:z.y-44,vy:-40,life:1,txt:'🐶 sniff +'+bonus+'💰',col:'#a6e22e'});}
  saveProgress();
  floaters.push({x:z.x,y:z.y-24,vy:-45,life:.9,txt:'+'+z.reward+'💰',col:'#ffd23f',big:z.type==='boss'});
  SFX.zdie();
  for(let i=0;i<(z.type==='boss'?40:14);i++){const a=rnd(0,6.28),s=rnd(40,240);parts.push({x:z.x,y:z.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.7),max:.7,r:rnd(2.5,6),col:i%3?z.col:z.col2});}
  if(z.type==='esplode')explode(z.x,z.y,78,z.dmg,false);
- if(z.type==='boss'){banner('👹 Boss sconfitto! +'+z.reward+'💰');shake=9;}
+ if(z.type==='boss'){banner('👹 Boss defeated! +'+z.reward+'💰');shake=9;}
  updateHUD();
 }
 function hurtPlayer(dmg){
@@ -940,7 +940,7 @@ function update(dt){
   if(d>reach){z.x+=dx/d*z.spd*dt+Math.sin(time*3+z.wob)*14*dt;z.y+=dy/d*z.spd*dt;z.wob+=dt*6;}
   else if(z.atkCd<=0){z.atkCd=.85;
    if(target===player){if(z.type==='esplode'){z.hp=0;killZombie(z);}else hurtPlayer(z.dmg);}
-   else{barricade.hp-=z.dmg;parts.push({x:z.x,y:barricade.y,vx:rnd(-60,60),vy:rnd(-80,-10),life:.35,max:.35,r:4,col:'#c98f4e'});if(barricade.hp<=0){banner('🧱 Barricata distrutta!');explode(barricade.x,barricade.y,60,0,true);}}
+   else{barricade.hp-=z.dmg;parts.push({x:z.x,y:barricade.y,vx:rnd(-60,60),vy:rnd(-80,-10),life:.35,max:.35,r:4,col:'#c98f4e'});if(barricade.hp<=0){banner('🧱 Barricade destroyed!');explode(barricade.x,barricade.y,60,0,true);}}
   }
   return true;});
  // fine ondata
@@ -948,13 +948,13 @@ function update(dt){
   const bonus=60+wave*18;money+=bonus;score+=bonus*5;saveProgress();
   if(wave===15&&!storyDone){
    storyDone=true;saveProgress();
-   openStory('menu',16,ENDING,'📖 FINALE',()=>{
+   openStory('menu',16,ENDING,'📖 ENDING',()=>{
     state='victory';hideAll();$('victory').classList.remove('hidden');
-    $('victorystats').innerHTML='Hai sconfitto <b>IL PADRE DEL VIRUS</b> e salvato tua sorella! 🎉<br>💰 Soldi: <b>'+money+'</b> · 🔫 Armi: <b>'+owned.size+'/'+WEAPONS.length+'</b>'+(dogBreed()?' · 🐶 '+dogName+' ('+dogBreed().name+')':'')+'<br>♾️ Ora la <b>modalità libera</b> continua all\'infinito con tutto il tuo arsenale.';
+    $('victorystats').innerHTML='You defeated <b>THE FATHER OF THE VIRUS</b> and saved your sister! 🎉<br>💰 Cash: <b>'+money+'</b> · 🔫 Weapons: <b>'+owned.size+'/'+WEAPONS.length+'</b>'+(dogBreed()?' · 🐶 '+dogName+' ('+dogBreed().name+')':'')+'<br>♾️ <b>Free mode</b> now goes on forever with your full arsenal.';
     showMenuInfo();});
    return;
   }
-  openShop('✅ Ondata '+wave+' completata! Bonus +'+bonus+'💰');
+  openShop('✅ Wave '+wave+' cleared! Bonus +'+bonus+'💰');
  }
  if(shake>0)shake=Math.max(0,shake-dt*26);
 }
@@ -965,11 +965,11 @@ function gameOver(){
  if(wave>maxWaveUnlocked)maxWaveUnlocked=wave;
  saveProgress(); // soldi, armi e potenziamenti restano tuoi anche da morto
  const zw=zoneStartWave();
- $('overstats').innerHTML='Ondata raggiunta: <b>'+wave+'</b><br>Zombie eliminati: <b>'+kills+'</b><br>Punteggio: <b>'+score+'</b><br>🏆 Record: <b>'+record+'</b> (ondata '+recordWave+')'
-  +'<br><br>💾 <b>Non hai perso niente!</b><br>💰 Soldi tenuti: <b>'+money+'</b><br>🔫 Armi tue per sempre: <b>'+owned.size+'/'+WEAPONS.length+'</b> · Potenziamenti: <b>'+totalUpgLevels()+' livelli</b>'
-  +'<br>🗺️ Zona sbloccata: <b>'+zoneForWave(zw).icon+' '+zoneForWave(zw).name+'</b> (ondata '+zw+')';
+ $('overstats').innerHTML='Wave reached: <b>'+wave+'</b><br>Zombies eliminated: <b>'+kills+'</b><br>Score: <b>'+score+'</b><br>🏆 Record: <b>'+record+'</b> (wave '+recordWave+')'
+  +'<br><br>💾 <b>You lost nothing!</b><br>💰 Cash kept: <b>'+money+'</b><br>🔫 Weapons yours forever: <b>'+owned.size+'/'+WEAPONS.length+'</b> · Upgrades: <b>'+totalUpgLevels()+' levels</b>'
+  +'<br>🗺️ Zone unlocked: <b>'+zoneForWave(zw).icon+' '+zoneForWave(zw).name+'</b> (wave '+zw+')';
  const zb=$('restartzonebtn');
- if(zw>1){zb.classList.remove('hidden');zb.textContent='⏩ Riparti da ondata '+zw+' · '+zoneForWave(zw).icon+' '+zoneForWave(zw).name;}
+ if(zw>1){zb.classList.remove('hidden');zb.textContent='⏩ Restart from wave '+zw+' · '+zoneForWave(zw).icon+' '+zoneForWave(zw).name;}
  else zb.classList.add('hidden');
  hideAll();$('over').classList.remove('hidden');SFX.boom();showMenuInfo();
 }
@@ -1389,62 +1389,62 @@ function drawPlayer(){drawHunter(ctx,player.x,player.y,player.angle,player.walk,
 
 // ---------- PROLOGO: storia a scenette manga ----------
 const STORY=[
- {cap:'Bologna, ore 18:47. Una sera come tutte le altre… quasi.',dia:'«Finalmente a casa. Stasera solo divano.»',onom:''},
- {cap:'Sotto la città, nei laboratori HELIX, qualcosa si è rotto.',dia:'«La fiala del virus… è VUOTA!»',onom:'CRACK!'},
- {cap:'In tre ore la città è caduta. I morti hanno iniziato a camminare.',dia:'',onom:'GRAAAH!'},
- {cap:'Mia sorella è intrappolata oltre il cimitero. Devo attraversare la città.',dia:'«Aspettami. Sto arrivando.»',onom:''},
- {cap:'Non sono un eroe. Ma nessuno toccherà la mia famiglia.',dia:'«Da stanotte… caccio io.»',onom:''},
- {cap:'Capitolo 1 — Il Cimitero. Che la caccia abbia inizio!',dia:'',onom:'ZOMBIE HUNTER'},
+ {cap:'Bologna, 6:47 PM. An evening like any other… almost.',dia:'"Finally home. Couch night tonight."',onom:''},
+ {cap:'Beneath the city, in the HELIX labs, something broke.',dia:'"The virus vial… is EMPTY!"',onom:'CRACK!'},
+ {cap:'In three hours the city fell. The dead started walking.',dia:'',onom:'GRAAAH!'},
+ {cap:'My sister is trapped beyond the cemetery. I have to cross the city.',dia:'"Wait for me. I am coming."',onom:''},
+ {cap:'I am no hero. But nobody touches my family.',dia:'"Tonight… I hunt."',onom:''},
+ {cap:'Chapter 1 — The Cemetery. Let the hunt begin!',dia:'',onom:'ZOMBIE HUNTER'},
 ];
 // Capitoli veri: uno per zona, verso il salvataggio della sorella e il boss finale
 const CHAPTERS=[
- {title:'Capitolo 1 — Il Cimitero',zone:0,panels:[
-  {scene:'cimitero',cap:'Capitolo 1 — Il Cimitero. Oltre il cancello, la strada per mia sorella.',dia:'«Tieni duro. Sto arrivando.»',onom:''},
-  {scene:'cimitero',cap:'Le lapidi si muovono. I morti del cimitero non dormono più.',dia:'',onom:'GRAAAH!'},
-  {scene:'cimitero',cap:'Un messaggio sul telefono: un segnale debole, dalla città.',dia:'«Fratello… sono viva. Vieni a prendermi.»',onom:''}]},
- {title:'Capitolo 2 — Città distrutta',zone:1,panels:[
-  {scene:'citta',cap:'Capitolo 2 — Città distrutta. Le strade di Bologna sono un campo di battaglia.',dia:'«HELIX ha rovinato tutto. Io rimetto a posto.»',onom:''},
-  {scene:'citta',cap:'Un furgone HELIX ribaltato: dentro, fiale e documenti bruciati.',dia:'«Esperimento Z… su tutta la città?!»',onom:'CRACK!'},
-  {scene:'citta',cap:'La voce di mia sorella alla radio, tra le interferenze.',dia:'«Sono nel palazzo alto. Non farmi aspettare.»',onom:''}]},
- {title:'Capitolo 3 — Foresta morta',zone:2,panels:[
-  {scene:'foresta',cap:'Capitolo 3 — Foresta morta. La scorciatoia passa tra gli alberi secchi.',dia:'«Troppo silenzio. Non mi piace.»',onom:''},
-  {scene:'foresta',cap:'Impronte fresche nel fango: qualcuno è passato di qui, vivo.',dia:'«Mia sorella… o chi la tiene prigioniera.»',onom:'SNAP!'},
-  {scene:'foresta',cap:'Occhi nel buio, tra i tronchi. La foresta è piena di loro.',dia:'«Venite pure. Ho munizioni per tutti.»',onom:'GRRR…'}]},
- {title:'Capitolo 4 — Ospedale abbandonato',zone:3,panels:[
-  {scene:'ospedale',cap:'Capitolo 4 — Ospedale abbandonato. Qui cercavano una cura.',dia:'«Se esiste un antidoto, è qui dentro.»',onom:''},
-  {scene:'ospedale',cap:'Una cartella clinica: “Paziente Zero — Dott. HELIX”.',dia:'«Il dottore si è infettato da solo…»',onom:''},
-  {scene:'ospedale',cap:'Prendo un campione di antidoto. Forse può salvare mia sorella.',dia:'«Tieniti pronta. Manca poco.»',onom:'BIP… BIP…'}]},
- {title:'Capitolo 5 — Deserto',zone:4,panels:[
-  {scene:'deserto',cap:'Capitolo 5 — Deserto. La strada fuori città è un forno di sabbia.',dia:'«Acqua poca, zombie tanti. Perfetto.»',onom:''},
-  {scene:'deserto',cap:'Un convoglio HELIX abbandonato: stavano scappando dal loro mostro.',dia:'«Hanno creato qualcosa di peggio degli zombie.»',onom:''},
-  {scene:'deserto',cap:'All\'orizzonte, le luci del porto. Il segnale di mia sorella è forte.',dia:'«Ci sono quasi. Non mollare.»',onom:''}]},
- {title:'Capitolo 6 — Porto',zone:5,panels:[
-  {scene:'porto',cap:'Capitolo 6 — Porto. Le navi sono ferme, l\'acqua è nera.',dia:'«Sorella, dove sei? Rispondimi!»',onom:''},
-  {scene:'porto',cap:'Una voce dall\'alto di una gru: è lei, viva, ma circondata.',dia:'«Fratello! Quaggiù! Aiutami!»',onom:'AIUTO!'},
-  {scene:'porto',cap:'Un ruggito enorme scuote le navi. Qualcosa di gigantesco si avvicina.',dia:'«Qualunque cosa tu sia… passa prima da me.»',onom:'ROAAAR!'}]},
- {title:'Capitolo 7 — Neve',zone:6,panels:[
-  {scene:'neve',cap:'Capitolo 7 — Neve. L\'ultimo laboratorio HELIX è tra le montagne.',dia:'«È qui che è iniziato tutto. È qui che finisce.»',onom:''},
-  {scene:'neve',cap:'Mia sorella è prigioniera nel laboratorio, sorvegliata dal Dottore.',dia:'«Fratello… non entrare, è una trappola!»',onom:''},
-  {scene:'neve',cap:'Trappola o no, non torno indietro. Carico l\'arma.',dia:'«Da stanotte… finisce la caccia.»',onom:'CLICK-CLACK!'}]},
+ {title:'Chapter 1 — The Cemetery',zone:0,panels:[
+  {scene:'cimitero',cap:'Chapter 1 — The Cemetery. Beyond the gate, the road to my sister.',dia:'"Hold on. I am coming."',onom:''},
+  {scene:'cimitero',cap:'The tombstones are moving. The cemetery dead sleep no more.',dia:'',onom:'GRAAAH!'},
+  {scene:'cimitero',cap:'A phone message: a weak signal from the city.',dia:'"Brother… I am alive. Come get me."',onom:''}]},
+ {title:'Chapter 2 — Ruined City',zone:1,panels:[
+  {scene:'citta',cap:'Chapter 2 — Ruined City. The streets of Bologna are a battlefield.',dia:'"HELIX ruined everything. I will fix it."',onom:''},
+  {scene:'citta',cap:'An overturned HELIX van: vials and burned documents inside.',dia:'"Experiment Z… on the whole city?!"',onom:'CRACK!'},
+  {scene:'citta',cap:'My sister\'s voice on the radio, through the static.',dia:'"I am in the tall building. Do not keep me waiting."',onom:''}]},
+ {title:'Chapter 3 — Dead Forest',zone:2,panels:[
+  {scene:'foresta',cap:'Chapter 3 — Dead Forest. The shortcut runs through the dead trees.',dia:'"Too quiet. I do not like it."',onom:''},
+  {scene:'foresta',cap:'Fresh footprints in the mud: someone came through here, alive.',dia:'"My sister… or whoever is holding her."',onom:'SNAP!'},
+  {scene:'foresta',cap:'Eyes in the dark, between the trunks. The forest is full of them.',dia:'"Come on then. I have ammo for everyone."',onom:'GRRR…'}]},
+ {title:'Chapter 4 — Abandoned Hospital',zone:3,panels:[
+  {scene:'ospedale',cap:'Chapter 4 — Abandoned Hospital. They were searching for a cure here.',dia:'"If an antidote exists, it is in here."',onom:''},
+  {scene:'ospedale',cap:'A medical file: “Patient Zero — Dr. HELIX”.',dia:'"The doctor infected himself…"',onom:''},
+  {scene:'ospedale',cap:'I take an antidote sample. It might save my sister.',dia:'"Get ready. Not long now."',onom:'BEEP… BEEP…'}]},
+ {title:'Chapter 5 — Desert',zone:4,panels:[
+  {scene:'deserto',cap:'Chapter 5 — Desert. The road out of the city is an oven of sand.',dia:'"Little water, lots of zombies. Perfect."',onom:''},
+  {scene:'deserto',cap:'An abandoned HELIX convoy: they were fleeing their own monster.',dia:'"They created something worse than zombies."',onom:''},
+  {scene:'deserto',cap:'On the horizon, the harbor lights. My sister\'s signal is strong.',dia:'"Almost there. Do not give up."',onom:''}]},
+ {title:'Chapter 6 — Harbor',zone:5,panels:[
+  {scene:'porto',cap:'Chapter 6 — Harbor. The ships stand still, the water is black.',dia:'"Sister, where are you? Answer me!"',onom:''},
+  {scene:'porto',cap:'A voice from atop a crane: it is her, alive, but surrounded.',dia:'"Brother! Down here! Help me!"',onom:'HELP!'},
+  {scene:'porto',cap:'A huge roar shakes the ships. Something gigantic is coming.',dia:'"Whatever you are… you go through me first."',onom:'ROAAAR!'}]},
+ {title:'Chapter 7 — Snow',zone:6,panels:[
+  {scene:'neve',cap:'Chapter 7 — Snow. The last HELIX lab is in the mountains.',dia:'"This is where it all began. This is where it ends."',onom:''},
+  {scene:'neve',cap:'My sister is a prisoner in the lab, guarded by the Doctor.',dia:'"Brother… do not come in, it is a trap!"',onom:''},
+  {scene:'neve',cap:'Trap or not, I am not turning back. I load my weapon.',dia:'"Tonight… the hunt ends."',onom:'CLICK-CLACK!'}]},
 ];
 const FINAL_INTRO=[
- {scene:'finale',cap:'Capitolo finale — Il Padre del Virus. Il Dottor HELIX si è trasformato.',dia:'«Tu… hai rovinato il mio esperimento!»',onom:'GRAAAH!'},
- {scene:'finale',cap:'È enorme, veloce, e comanda tutti gli zombie. Ma mia sorella è dietro di lui.',dia:'«Lascia stare mia sorella. Adesso.»',onom:''},
- {scene:'hero',cap:'Un ultimo combattimento. Per la mia famiglia.',dia:'«Vieni, mostro. Finiamola qui.»',onom:'ZOMBIE HUNTER'},
+ {scene:'finale',cap:'Final Chapter — The Father of the Virus. Dr. HELIX has transformed.',dia:'"You… you ruined my experiment!"',onom:'GRAAAH!'},
+ {scene:'finale',cap:'He is huge, fast, and commands every zombie. But my sister is behind him.',dia:'"Let my sister go. Now."',onom:''},
+ {scene:'hero',cap:'One last fight. For my family.',dia:'"Come on, monster. Let us end this."',onom:'ZOMBIE HUNTER'},
 ];
 const ENDING=[
- {scene:'finale',cap:'Il Padre del Virus cade. Gli zombie si fermano, spaesati, poi crollano.',dia:'',onom:'BOOM!'},
- {scene:'sister',cap:'Corro da mia sorella e spezzo le catene. È viva. È salva.',dia:'«Fratello… sapevo che saresti venuto.»',onom:''},
- {scene:'sister',cap:'Le do l\'antidoto dell\'ospedale. Respira. Sorride. Ce l\'abbiamo fatta.',dia:'«Andiamo a casa. Insieme.»',onom:''},
- {scene:'alba',cap:'Alba su Bologna. La città è distrutta, ma la mia famiglia è salva. FINE… per ora.',dia:'♾️ Modalità libera sbloccata: la caccia continua!',onom:'FINE'},
+ {scene:'finale',cap:'The Father of the Virus falls. The zombies stop, lost, then collapse.',dia:'',onom:'BOOM!'},
+ {scene:'sister',cap:'I run to my sister and break her chains. She is alive. She is safe.',dia:'"Brother… I knew you would come."',onom:''},
+ {scene:'sister',cap:'I give her the hospital antidote. She breathes. She smiles. We made it.',dia:'"Let us go home. Together."',onom:''},
+ {scene:'alba',cap:'Dawn over Bologna. The city is destroyed, but my family is safe. THE END… for now.',dia:'♾️ Free mode unlocked: the hunt goes on!',onom:'THE END'},
 ];
 let storyIdx=0,storyReturn='menu',storyStartWave=1,storyOpenedAt=0;
-let storySeq=STORY,storyKicker='📖 PROLOGO',storyOnEnd=null;
+let storySeq=STORY,storyKicker='📖 PROLOGUE',storyOnEnd=null;
 function chapterUnlocked(i){return i===0||chaptersSeen[i]===true||maxWaveUnlocked>=i*2+1;}
 function finaleUnlocked(){return storyDone||maxWaveUnlocked>=15;}
 function openStory(from,startWave,seq,kicker,onEnd){
  storyReturn=from||'menu';storyStartWave=startWave||1;storyIdx=0;storyOpenedAt=Date.now();
- storySeq=seq||STORY;storyKicker=kicker||'📖 PROLOGO';storyOnEnd=onEnd||null;
+ storySeq=seq||STORY;storyKicker=kicker||'📖 PROLOGUE';storyOnEnd=onEnd||null;
  state='story';resetInput();
  hideAll();$('story').classList.remove('hidden');renderStory();
 }
@@ -1454,11 +1454,11 @@ function renderStory(){
  $('storycaption').textContent=p.cap;
  const d=$('storydialog');d.textContent=p.dia;d.style.display=p.dia?'block':'none';
  const o=$('storyonom');o.textContent=p.onom;o.style.display=p.onom?'block':'none';
- const bigTitle=(p.onom==='ZOMBIE HUNTER'||p.onom==='FINE');
+ const bigTitle=(p.onom==='ZOMBIE HUNTER'||p.onom==='THE END');
  o.style.fontSize=bigTitle?'clamp(38px,10.5vw,64px)':'';
  o.style.right=bigTitle?'52px':'58px';o.style.top=bigTitle?'9%':'13%';
- $('storyprogress').textContent='Vignetta '+(storyIdx+1)+'/'+storySeq.length+' '+'●'.repeat(storyIdx+1)+'○'.repeat(storySeq.length-storyIdx-1);
- $('storynext').textContent=storyIdx===storySeq.length-1?(storyReturn==='game'?'TOCCA E GIOCA ▶':'TOCCA PER CHIUDERE ▶'):'TOCCA PER CONTINUARE ▶';
+ $('storyprogress').textContent='Panel '+(storyIdx+1)+'/'+storySeq.length+' '+'●'.repeat(storyIdx+1)+'○'.repeat(storySeq.length-storyIdx-1);
+ $('storynext').textContent=storyIdx===storySeq.length-1?(storyReturn==='game'?'TAP TO PLAY ▶':'TAP TO CLOSE ▶'):'TAP TO CONTINUE ▶';
  if(storySeq===STORY)drawStoryPanel(storyIdx);else drawChapterPanel(p);
  const page=$('storypage');page.classList.remove('turn');void page.offsetWidth;page.classList.add('turn');
 }
@@ -1751,7 +1751,7 @@ function drawChapterPanel(panel){
   g.fillStyle='#dfe7ee';g.strokeStyle=INK;g.lineWidth=7;g.fillRect(90,190,440,515);g.strokeRect(90,190,440,515);
   g.fillStyle=RED;g.fillRect(285,225,50,150);g.fillRect(235,275,150,50);
   g.fillStyle='#26313d';for(let wy=420;wy<660;wy+=62)for(let wx=125;wx<490;wx+=72)g.fillRect(wx,wy,42,36);
-  g.fillStyle=INK;g.font='900 34px system-ui';g.textAlign='center';g.fillText('OSPEDALE',310,180);
+  g.fillStyle=INK;g.font='900 34px system-ui';g.textAlign='center';g.fillText('HOSPITAL',310,180);
   ground(705,'#18222b');
   drawStoryHero(g,230,852,1.3,'gun');drawStoryZombie(g,480,842,.95,true);
  }else if(scene==='deserto'){
@@ -1823,32 +1823,32 @@ function updateHUD(){
  $('money').textContent=money;$('wave').textContent=Math.max(1,wave);$('score').textContent=score;
  $('wname').textContent=weapon().icon+' '+weapon().name;
  $('ammo').textContent=ammo+' / '+magSize();
- $('reload').textContent=reloading>0?'🔄 RICARICA…':'';
+ $('reload').textContent=reloading>0?'🔄 RELOADING…':'';
 }
 setInterval(()=>{if(state==='play')updateHUD();},200);
 function hideAll(){['menu','shop','pause','over','custom','story','chapters','victory'].forEach(id=>$(id).classList.add('hidden'));}
 function upgCost(u){return Math.round(u.base*Math.pow(1.65,upg[u.id]));}
 function openShop(title,from){
  shopReturn=from||'wave';
- state='shop';resetInput();$('shoptitle').textContent=title||'🛒 Negozio';
- $('nextwavebtn').textContent=shopReturn==='menu'?'✔ Fatto, torna al menu':shopReturn==='pause'?'▶️ Torna in pausa':shopReturn==='over'?'✔ Fatto':'🌊 Prossima ondata';
+ state='shop';resetInput();$('shoptitle').textContent=title||'🛒 Shop';
+ $('nextwavebtn').textContent=shopReturn==='menu'?'✔ Done, back to menu':shopReturn==='pause'?'▶️ Back to pause':shopReturn==='over'?'✔ Done':'🌊 Next wave';
  renderShop();hideAll();$('shop').classList.remove('hidden');updateHUD();
 }
 function renderShop(){
  $('shopmoney').textContent=money;
  const list=$('shoplist');list.innerHTML='';
- const h1=document.createElement('div');h1.className='sub';h1.innerHTML='<b>ARMI</b> — tue per sempre, anche se muori 💾';list.appendChild(h1);
+ const h1=document.createElement('div');h1.className='sub';h1.innerHTML='<b>WEAPONS</b> — yours forever, even if you die 💾';list.appendChild(h1);
  WEAPONS.forEach((w,i)=>{
   const div=document.createElement('div');div.className='shopitem';
   const isOwned=owned.has(w.id),isCur=i===curW;
-  div.innerHTML='<div class="ic">'+w.icon+'</div><div class="tx"><div class="nm">'+w.name+'</div><div class="ds">'+w.desc+'<br>Danno '+w.dmg+' · Cadenza '+w.rate+'/s · Caricatore '+w.mag+'</div></div>';
+  div.innerHTML='<div class="ic">'+w.icon+'</div><div class="tx"><div class="nm">'+w.name+'</div><div class="ds">'+w.desc+'<br>Damage '+w.dmg+' · Fire rate '+w.rate+'/s · Magazine '+w.mag+'</div></div>';
   const b=document.createElement('button');b.className='buy'+(isCur?' owned':'');
-  b.textContent=isCur?'✔ In uso':isOwned?'Equipaggia':'💰 '+w.cost;
+  b.textContent=isCur?'✔ Equipped':isOwned?'Equip':'💰 '+w.cost;
   b.disabled=!isOwned&&money<w.cost;
   tap(b,()=>{audio();if(!owned.has(w.id)){if(money<w.cost)return;money-=w.cost;owned.add(w.id);}curW=i;ammo=magSize();reloading=0;saveProgress();SFX.buy();renderShop();updateHUD();showMenuInfo();});
   div.appendChild(b);list.appendChild(div);
  });
- const h2=document.createElement('div');h2.className='sub';h2.style.marginTop='14px';h2.innerHTML='<b>POTENZIAMENTI</b> — livelli permanenti 💾';list.appendChild(h2);
+ const h2=document.createElement('div');h2.className='sub';h2.style.marginTop='14px';h2.innerHTML='<b>UPGRADES</b> — permanent levels 💾';list.appendChild(h2);
  UPGRADES.forEach(u=>{
   const div=document.createElement('div');div.className='shopitem';
   const cost=upgCost(u);
@@ -1859,26 +1859,26 @@ function renderShop(){
  });
  // ----- sezione CANE -----
  const h3=document.createElement('div');h3.className='sub';h3.style.marginTop='14px';
- h3.innerHTML='<b>🐶 COMPAGNO CANE</b> — ti segue, morde gli zombie, resta tuo per sempre 💾';list.appendChild(h3);
+ h3.innerHTML='<b>🐶 DOG COMPANION</b> — follows you, bites zombies, yours forever 💾';list.appendChild(h3);
  const prev=document.createElement('canvas');prev.id='dogpreview';prev.width=260;prev.height=110;list.appendChild(prev);
  const pg=prev.getContext('2d');
  const showBreed=dogBreed()||DOG_BREEDS[0];
  drawDogShape(pg,105,62,0,showBreed,2.2,1.55,0,false);
  pg.fillStyle='#fff';pg.font='900 17px system-ui';pg.textAlign='left';
- pg.fillText(dogBreed()?dogName+' · '+showBreed.name:'Primo cane: Chihuahua',168,48);
+ pg.fillText(dogBreed()?dogName+' · '+showBreed.name:'First dog: Chihuahua',168,48);
  pg.font='700 13px system-ui';pg.fillStyle='#cfd6ea';
- pg.fillText('Morso '+Math.round(dogBreed()?dogDmg():showBreed.dmg)+' · Fiuto +'+Math.round(showBreed.sniff*100)+'% 💰',168,70);
+ pg.fillText('Bite '+Math.round(dogBreed()?dogDmg():showBreed.dmg)+' · Sniff +'+Math.round(showBreed.sniff*100)+'% 💰',168,70);
  if(dogBreed()){
-  const nb=document.createElement('button');nb.className='ghost';nb.textContent='🏷️ Nome del cane: '+dogName+' (tocca per cambiare)';
+  const nb=document.createElement('button');nb.className='ghost';nb.textContent='🏷️ Dog name: '+dogName+' (tap to change)';
   tap(nb,()=>{audio();const i=DOG_NAMES.indexOf(dogName);dogName=DOG_NAMES[(i+1)%DOG_NAMES.length];saveProgress();renderShop();showMenuInfo();});
   list.appendChild(nb);
  }
  DOG_BREEDS.forEach((br,i)=>{
   const div=document.createElement('div');div.className='shopitem';
   const isOwned=i<=dogTier,isCur=i===dogEquipped,isNext=i===dogTier+1;
-  div.innerHTML='<div class="ic">'+br.icon+'</div><div class="tx"><div class="nm">'+br.name+(isCur?' <span style="color:#ffd23f">· '+dogName+'</span>':'')+'</div><div class="ds">'+br.desc+'<br>Morso '+br.dmg+' · Velocità '+br.spd+' · Fiuto +'+Math.round(br.sniff*100)+'% soldi</div></div>';
+  div.innerHTML='<div class="ic">'+br.icon+'</div><div class="tx"><div class="nm">'+br.name+(isCur?' <span style="color:#ffd23f">· '+dogName+'</span>':'')+'</div><div class="ds">'+br.desc+'<br>Bite '+br.dmg+' · Speed '+br.spd+' · Sniff +'+Math.round(br.sniff*100)+'% cash</div></div>';
   const b=document.createElement('button');b.className='buy'+(isCur?' owned':'');
-  b.textContent=isCur?'✔ Con te':isOwned?'Equipaggia':isNext?'💰 '+br.cost:'🔒 Prima '+(DOG_BREEDS[i-1]?DOG_BREEDS[i-1].name:'');
+  b.textContent=isCur?'✔ With you':isOwned?'Equip':isNext?'💰 '+br.cost:'🔒 First '+(DOG_BREEDS[i-1]?DOG_BREEDS[i-1].name:'');
   b.disabled=isCur||(!isOwned&&(!isNext||money<br.cost));
   tap(b,()=>{audio();
    if(i>dogTier){if(i!==dogTier+1||money<br.cost)return;money-=br.cost;dogTier=i;}
@@ -1890,7 +1890,7 @@ function renderShop(){
   div.appendChild(b);list.appendChild(div);
  });
  if(dogBreed()){
-  const h4=document.createElement('div');h4.className='sub';h4.style.marginTop='12px';h4.innerHTML='<b>POTENZIAMENTI CANE</b> — permanenti 💾';list.appendChild(h4);
+  const h4=document.createElement('div');h4.className='sub';h4.style.marginTop='12px';h4.innerHTML='<b>DOG UPGRADES</b> — permanent 💾';list.appendChild(h4);
   DOG_UPGRADES.forEach(u=>{
    const div=document.createElement('div');div.className='shopitem';
    const cost=Math.round(u.base*Math.pow(1.7,dogUpg[u.id]));
@@ -1916,7 +1916,7 @@ tap($('nextwavebtn'),()=>{resetInput();audio();saveProgress();
  else nextWave();});
 tap($('pausebtn'),()=>{if(state==='play'){state='pause';resetInput();hideAll();$('pause').classList.remove('hidden');}});
 tap($('resumebtn'),()=>{resetInput();state='play';hideAll();});
-tap($('shopbtn2'),()=>openShop('🛒 Negozio','pause'));
+tap($('shopbtn2'),()=>openShop('🛒 Shop','pause'));
 // ---------- creazione personaggio ----------
 let customReturn='menu';
 function drawPreview(){
@@ -1951,22 +1951,22 @@ function openChapters(){
  const mk=(label,sub,unlocked,fn)=>{
   const div=document.createElement('div');div.className='shopitem';
   div.innerHTML='<div class="ic">'+(unlocked?'📖':'🔒')+'</div><div class="tx"><div class="nm">'+label+'</div><div class="ds">'+sub+'</div></div>';
-  const b=document.createElement('button');b.className='buy'+(unlocked?' owned':'');b.textContent=unlocked?'Guarda':'Bloccato';b.disabled=!unlocked;
+  const b=document.createElement('button');b.className='buy'+(unlocked?' owned':'');b.textContent=unlocked?'Watch':'Locked';b.disabled=!unlocked;
   tap(b,()=>{audio();fn();});div.appendChild(b);list.appendChild(div);};
- mk('Prologo','Come è iniziata l\'invasione HELIX',true,()=>openStory('menu',1,STORY,'📖 PROLOGO',()=>{openChapters();}));
+ mk('Prologue','How the HELIX invasion began',true,()=>openStory('menu',1,STORY,'📖 PROLOGUE',()=>{openChapters();}));
  CHAPTERS.forEach((ch,i)=>{
-  mk(ch.title,'Zona '+(i+1)+' · ondate '+(i*2+1)+'–'+(i*2+2),chapterUnlocked(i),
+  mk(ch.title,'Zone '+(i+1)+' · waves '+(i*2+1)+'–'+(i*2+2),chapterUnlocked(i),
    ()=>openStory('menu',i*2+1,ch.panels,'📖 '+ch.title.toUpperCase(),()=>{chaptersSeen[i]=true;saveProgress();openChapters();}));});
- mk('Capitolo finale — Il Padre del Virus','Ondata 15 · salva tua sorella',finaleUnlocked(),
-  ()=>openStory('menu',15,FINAL_INTRO,'📖 CAPITOLO FINALE',()=>{openChapters();}));
- if(storyDone)mk('Finale — Sorella salvata','La scena del salvataggio',true,
-  ()=>openStory('menu',16,ENDING,'📖 FINALE',()=>{openChapters();}));
+ mk('Final Chapter — The Father of the Virus','Wave 15 · save your sister',finaleUnlocked(),
+  ()=>openStory('menu',15,FINAL_INTRO,'📖 FINAL CHAPTER',()=>{openChapters();}));
+ if(storyDone)mk('Ending — Sister Saved','The rescue scene',true,
+  ()=>openStory('menu',16,ENDING,'📖 ENDING',()=>{openChapters();}));
  $('chapters').classList.remove('hidden');
 }
 tap($('storybtn'),()=>{audio();openChapters();});
 tap($('chaptersdone'),()=>{resetInput();state='menu';hideAll();$('menu').classList.remove('hidden');showMenuInfo();});
 tap($('freemodebtn'),()=>{audio();wave=15;newGame(16);});
-tap($('victoryshopbtn'),()=>{audio();openShop('🛒 Negozio — modalità libera','menu');});
+tap($('victoryshopbtn'),()=>{audio();openShop('🛒 Shop — free mode','menu');});
 tap($('victorymenubtn'),()=>{resetInput();state='menu';hideAll();$('menu').classList.remove('hidden');showMenuInfo();});
 tap($('custombtn2'),()=>{audio();openCustom('pause');});
 tap($('customdone'),()=>{resetInput();saveLook();hideAll();$(customReturn).classList.remove('hidden');});
@@ -1975,8 +1975,8 @@ tap($('continuebtn'),()=>{audio();maybeStoryThenGame(zoneStartWave());});
 tap($('restartbtn'),()=>{audio();newGame(1);});
 tap($('restartzonebtn'),()=>{audio();newGame(zoneStartWave());});
 tap($('restartbtn2'),()=>{audio();newGame(1);});
-tap($('menushopbtn'),()=>{audio();openShop('🛒 Negozio — progressi permanenti','menu');});
-tap($('overshopbtn'),()=>{audio();openShop('🛒 Negozio — spendi i soldi tenuti','over');});
+tap($('menushopbtn'),()=>{audio();openShop('🛒 Shop — permanent progress','menu');});
+tap($('overshopbtn'),()=>{audio();openShop('🛒 Shop — spend the cash you kept','over');});
 tap($('overmenubtn'),()=>{resetInput();audio();state='menu';hideAll();$('menu').classList.remove('hidden');showMenuInfo();});
 // azzera progressi: doppio tocco di conferma, personaggio tenuto
 let resetArmed=0;
@@ -1986,20 +1986,20 @@ tap($('resetbtn'),()=>{
   money=120;owned=new Set(['pistola']);curW=0;upg=defaultUpg();maxWaveUnlocked=1;record=0;recordWave=0;wave=1;score=0;kills=0;
   dogTier=-1;dogEquipped=-1;dogName='Rocky';dogUpg={collar:0,teeth:0,armor:0,speed:0};dog=null;
   storySeen=false;chaptersSeen=[];storyDone=false;finalIntroSeen=false;
-  applyPermanent();saveProgress();resetArmed=0;$('resetbtn').textContent='🗑️ Azzera progressi';
-  showMenuInfo();updateHUD();banner('🗑️ Progressi azzerati');
+  applyPermanent();saveProgress();resetArmed=0;$('resetbtn').textContent='🗑️ Reset progress';
+  showMenuInfo();updateHUD();banner('🗑️ Progress reset');
  }else{
-  resetArmed=now;$('resetbtn').textContent='⚠️ Sicuro? Tocca di nuovo per azzerare TUTTO';
-  setTimeout(()=>{if(Date.now()-resetArmed>=3400)$('resetbtn').textContent='🗑️ Azzera progressi';},3600);
+  resetArmed=now;$('resetbtn').textContent='⚠️ Sure? Tap again to reset EVERYTHING';
+  setTimeout(()=>{if(Date.now()-resetArmed>=3400)$('resetbtn').textContent='🗑️ Reset progress';},3600);
  }
 },180);
 function showMenuInfo(){
- $('record').innerHTML=record>0?'🏆 Record: <b>'+record+'</b> punti · ondata <b>'+recordWave+'</b>':'';
- $('progressinfo').innerHTML='💾 <b>Progressi salvati</b>: 💰 <b>'+money+'</b> · 🔫 armi <b>'+owned.size+'/'+WEAPONS.length+'</b> · potenziamenti <b>'+totalUpgLevels()+' livelli</b> · zona sbloccata <b>'+zoneForWave(zoneStartWave()).icon+' '+zoneForWave(zoneStartWave()).name+'</b>'
-  +'<br>'+(dogBreed()?'🐶 Cane: <b>'+dogName+' · '+dogBreed().name+'</b>':'🐶 Nessun cane: prendilo nel negozio, dal Chihuahua al Pitbull!')
-  +'<br>📖 Storia: '+(storyDone?'<b>sorella salvata 🏆 modalità libera</b>':'capitolo <b>'+clamp(Math.floor((zoneStartWave()-1)/2)+1,1,7)+'/7</b> — salva tua sorella!');
+ $('record').innerHTML=record>0?'🏆 Record: <b>'+record+'</b> points · wave <b>'+recordWave+'</b>':'';
+ $('progressinfo').innerHTML='💾 <b>Saved progress</b>: 💰 <b>'+money+'</b> · 🔫 weapons <b>'+owned.size+'/'+WEAPONS.length+'</b> · upgrades <b>'+totalUpgLevels()+' levels</b> · zone unlocked <b>'+zoneForWave(zoneStartWave()).icon+' '+zoneForWave(zoneStartWave()).name+'</b>'
+  +'<br>'+(dogBreed()?'🐶 Dog: <b>'+dogName+' · '+dogBreed().name+'</b>':'🐶 No dog yet: get one in the shop, from Chihuahua to Pitbull!')
+  +'<br>📖 Story: '+(storyDone?'<b>sister saved 🏆 free mode</b>':'chapter <b>'+clamp(Math.floor((zoneStartWave()-1)/2)+1,1,7)+'/7</b> — save your sister!');
  const zw=zoneStartWave(),cb=$('continuebtn');
- if(zw>1){cb.classList.remove('hidden');cb.textContent='⏩ Continua da ondata '+zw+' · '+zoneForWave(zw).icon+' '+zoneForWave(zw).name;}
+ if(zw>1){cb.classList.remove('hidden');cb.textContent='⏩ Continue from wave '+zw+' · '+zoneForWave(zw).icon+' '+zoneForWave(zw).name;}
  else cb.classList.add('hidden');
 }
 showMenuInfo();
